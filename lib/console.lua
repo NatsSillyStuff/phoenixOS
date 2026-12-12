@@ -430,20 +430,7 @@ end
 console:init(62, 62, 16)
 
 cursorCountdown = 99
-hook.add("render", "main", function()
-    render.setFont(console.font)
-    
-    if input.isControlLocked() and console.initialised and render.cursorPos(player(), render.getScreenEntity()) then
-        console:handleInput()
-        
-        if cursorCountdown == 0 then
-            console.cursorOn = not console.cursorOn
-        end
-    end
-    console:drawConsole()
-    
-    cursorCountdown = (cursorCountdown - 1) % 99
-end)
+
 
 
 console:print("console init")
